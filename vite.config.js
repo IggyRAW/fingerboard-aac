@@ -3,7 +3,13 @@ import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
+// GitHub Pages（ブランチの /docs）向け: Zenn の vue.config の outputDir/publicPath に相当
 export default defineConfig({
+  base: './',
+  build: {
+    outDir: 'docs',
+    assetsDir: 'assets',
+  },
   plugins: [
     vue(),
     VitePWA({
@@ -18,8 +24,8 @@ export default defineConfig({
         background_color: '#eef2f7',
         display: 'standalone',
         orientation: 'portrait-primary',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         lang: 'ja',
         dir: 'ltr',
         icons: [
